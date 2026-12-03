@@ -7,8 +7,6 @@ import smartwaste.exception.SmartWasteException;
 import smartwaste.model.JadwalPengangkutan;
 import smartwaste.model.KendaraanPengangkut;
 import smartwaste.model.Sampah;
-import smartwaste.model.SampahAnorganik;
-import smartwaste.model.SampahB3;
 import smartwaste.model.SampahOrganik;
 import smartwaste.model.TempatPenampungan;
 import smartwaste.service.SmartWasteManager;
@@ -65,7 +63,8 @@ import java.util.PriorityQueue;
  * Memuat 3 Tab terintegrasi:
  * 1. Monitoring TPS & Input Sampah (FR-01 s.d. FR-04, NFR-01)
  * 2. Manajemen Armada Kendaraan (FR-05)
- * 3. Penjadwalan Antrean Prioritas, Konfirmasi Supir & Laporan Ringkasan (FR-06 s.d. FR-08)
+ * 3. Penjadwalan Antrean Prioritas, Konfirmasi Supir & Laporan Ringkasan (FR-06
+ * s.d. FR-08)
  */
 public class MainFrame extends JFrame {
     private static final Color WARNA_HEADER = new Color(24, 78, 63);
@@ -171,7 +170,8 @@ public class MainFrame extends JFrame {
         lblJudul.setForeground(Color.WHITE);
         lblJudul.setFont(new Font("SansSerif", Font.BOLD, 20));
 
-        JLabel lblSubJudul = new JLabel("Sistem Monitoring Kapasitas TPS, Antrean Prioritas (PriorityQueue) & Penugasan Armada");
+        JLabel lblSubJudul = new JLabel(
+                "Sistem Monitoring Kapasitas TPS, Antrean Prioritas (PriorityQueue) & Penugasan Armada");
         lblSubJudul.setForeground(new Color(210, 238, 225));
         lblSubJudul.setFont(new Font("SansSerif", Font.PLAIN, 12));
 
@@ -203,12 +203,12 @@ public class MainFrame extends JFrame {
         JPanel statusBar = new JPanel(new BorderLayout());
         statusBar.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(210, 210, 210)),
-                new EmptyBorder(6, 14, 6, 14)
-        ));
+                new EmptyBorder(6, 14, 6, 14)));
         lblRingkasanStatus = new JLabel("Memuat ringkasan sistem...");
         lblRingkasanStatus.setFont(new Font("SansSerif", Font.PLAIN, 12));
 
-        JLabel lblLegenda = new JLabel("Indikator NFR-01: Hijau = Aman (<80%) | Kuning = Siap Angkut (>=80%) | Merah = Penuh (100%)");
+        JLabel lblLegenda = new JLabel(
+                "Indikator NFR-01: Hijau = Aman (<80%) | Kuning = Siap Angkut (>=80%) | Merah = Penuh (100%)");
         lblLegenda.setFont(new Font("SansSerif", Font.ITALIC, 11));
         lblLegenda.setForeground(new Color(90, 90, 90));
 
@@ -226,7 +226,7 @@ public class MainFrame extends JFrame {
         tab.setBorder(new EmptyBorder(10, 10, 10, 10));
 
         // Panel Kiri: Tabel TPS (atas) + Tabel Detail Sampah TPS (bawah)
-        modelTabelTPS = buatModelTabelTidakBisaDiedit(new String[]{
+        modelTabelTPS = buatModelTabelTidakBisaDiedit(new String[] {
                 "ID TPS", "Nama Lokasi", "Kapasitas (kg)", "Terisi (kg)", "Persentase (%)", "Skor Prioritas", "Status"
         });
         tabelTPS = new JTable(modelTabelTPS);
@@ -241,10 +241,9 @@ public class MainFrame extends JFrame {
         JScrollPane scrollTPS = new JScrollPane(tabelTPS);
         scrollTPS.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "Daftar Tempat Penampungan Sampah (TPS)",
-                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)
-        ));
+                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)));
 
-        modelDetailSampah = buatModelTabelTidakBisaDiedit(new String[]{
+        modelDetailSampah = buatModelTabelTidakBisaDiedit(new String[] {
                 "ID Sampah", "Kategori & Detail", "Berat (kg)", "Skor Prioritas", "Waktu Masuk"
         });
         tabelDetailSampah = new JTable(modelDetailSampah);
@@ -258,13 +257,13 @@ public class MainFrame extends JFrame {
         panelDetail.add(new JScrollPane(tabelDetailSampah), BorderLayout.CENTER);
         panelDetail.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "Rincian Komposisi Sampah pada TPS Terpilih (Composition)",
-                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)
-        ));
+                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)));
 
         JSplitPane splitKiri = new JSplitPane(JSplitPane.VERTICAL_SPLIT, scrollTPS, panelDetail);
         splitKiri.setResizeWeight(0.58);
 
-        // Panel Kanan: Form Kelola TPS (FR-01) + Form Input Sampah (FR-02, FR-03, FR-04)
+        // Panel Kanan: Form Kelola TPS (FR-01) + Form Input Sampah (FR-02, FR-03,
+        // FR-04)
         JPanel panelKanan = new JPanel();
         panelKanan.setLayout(new BoxLayout(panelKanan, BoxLayout.Y_AXIS));
         panelKanan.setPreferredSize(new Dimension(370, 600));
@@ -282,8 +281,7 @@ public class MainFrame extends JFrame {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "Kelola Data TPS (FR-01)",
-                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)
-        ));
+                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)));
 
         txtIdTPS = new JTextField(16);
         txtNamaLokasi = new JTextField(16);
@@ -323,13 +321,12 @@ public class MainFrame extends JFrame {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "Input Sampah & Hitung Prioritas (FR-02 & FR-03)",
-                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)
-        ));
+                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)));
 
         cmbPilihTPSInput = new JComboBox<>();
         cmbPilihTPSInput.setPrototypeDisplayValue("TPS-01 | TPS Pasar Cikurubuk");
         txtBeratSampah = new JTextField(16);
-        cmbJenisSampah = new JComboBox<>(new String[]{"ORGANIK", "ANORGANIK", "B3"});
+        cmbJenisSampah = new JComboBox<>(new String[] { "ORGANIK", "ANORGANIK", "B3" });
 
         cardAtributLayout = new CardLayout();
         panelAtributDinamis = new JPanel(cardAtributLayout);
@@ -337,11 +334,11 @@ public class MainFrame extends JFrame {
         spnHariPenumpukan = new JSpinner(new SpinnerNumberModel(1, 1, 30, 1));
         panelAtributDinamis.add(buatBarisAtribut("Lama Penumpukan (hari):", spnHariPenumpukan), "ORGANIK");
 
-        cmbKategoriDaurUlang = new JComboBox<>(new String[]{"Plastik", "Kertas", "Logam", "Kaca", "Campuran"});
+        cmbKategoriDaurUlang = new JComboBox<>(new String[] { "Plastik", "Kertas", "Logam", "Kaca", "Campuran" });
         cmbKategoriDaurUlang.setEditable(true);
         panelAtributDinamis.add(buatBarisAtribut("Kategori Daur Ulang:", cmbKategoriDaurUlang), "ANORGANIK");
 
-        cmbTingkatBahaya = new JComboBox<>(new Integer[]{1, 2, 3, 4, 5});
+        cmbTingkatBahaya = new JComboBox<>(new Integer[] { 1, 2, 3, 4, 5 });
         panelAtributDinamis.add(buatBarisAtribut("Tingkat Bahaya (1-5):", cmbTingkatBahaya), "B3");
 
         cmbJenisSampah.addActionListener(e -> {
@@ -390,7 +387,7 @@ public class MainFrame extends JFrame {
         JPanel tab = new JPanel(new BorderLayout(10, 10));
         tab.setBorder(new EmptyBorder(10, 10, 10, 10));
 
-        modelTabelArmada = buatModelTabelTidakBisaDiedit(new String[]{
+        modelTabelArmada = buatModelTabelTidakBisaDiedit(new String[] {
                 "ID Kendaraan", "No. Plat", "Jenis Kendaraan", "Kapasitas Muat (kg)", "Status"
         });
         tabelArmada = new JTable(modelTabelArmada);
@@ -405,25 +402,23 @@ public class MainFrame extends JFrame {
         JScrollPane scrollArmada = new JScrollPane(tabelArmada);
         scrollArmada.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "Daftar Armada Kendaraan Pengangkut (FR-05)",
-                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)
-        ));
+                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)));
 
         JPanel panelForm = new JPanel(new GridBagLayout());
         panelForm.setPreferredSize(new Dimension(360, 400));
         panelForm.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "Kelola Data Armada",
-                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)
-        ));
+                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)));
 
         txtIdKendaraan = new JTextField(16);
         txtIdKendaraan.setToolTipText("Kosongkan saat menambah armada baru untuk ID otomatis (KND-XX)");
         txtNoPlat = new JTextField(16);
-        cmbJenisKendaraan = new JComboBox<>(new String[]{
+        cmbJenisKendaraan = new JComboBox<>(new String[] {
                 "Dump Truck", "Truk Kompaktor Besar", "Truk Arm-Roll", "Roda 3", "Motor Sampah Roda 3"
         });
         cmbJenisKendaraan.setEditable(true);
         txtKapasitasArmada = new JTextField(16);
-        cmbStatusArmada = new JComboBox<>(new String[]{"TERSEDIA", "PERAWATAN", "BERTUGAS"});
+        cmbStatusArmada = new JComboBox<>(new String[] { "TERSEDIA", "PERAWATAN", "BERTUGAS" });
 
         GridBagConstraints gbc = buatGbcStandar();
         tambahBarisForm(panelForm, gbc, 0, "ID Kendaraan (opsional):", txtIdKendaraan);
@@ -472,7 +467,7 @@ public class MainFrame extends JFrame {
         tab.setBorder(new EmptyBorder(10, 10, 10, 10));
 
         // Bagian Atas: Antrean Prioritas (kiri) + Form Penugasan (kanan)
-        modelAntreanPrioritas = buatModelTabelTidakBisaDiedit(new String[]{
+        modelAntreanPrioritas = buatModelTabelTidakBisaDiedit(new String[] {
                 "Prioritas #", "ID TPS", "Nama Lokasi", "Berat (kg)", "Persentase (%)", "Skor Prioritas", "Status"
         });
         tabelAntreanPrioritas = new JTable(modelAntreanPrioritas);
@@ -491,8 +486,7 @@ public class MainFrame extends JFrame {
         JScrollPane scrollAntrean = new JScrollPane(tabelAntreanPrioritas);
         scrollAntrean.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "Antrean Prioritas Pengangkutan - PriorityQueue (FR-06)",
-                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)
-        ));
+                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)));
 
         JPanel panelPenugasan = buatPanelBuatPenugasan();
 
@@ -500,8 +494,9 @@ public class MainFrame extends JFrame {
         panelAtas.add(scrollAntrean, BorderLayout.CENTER);
         panelAtas.add(panelPenugasan, BorderLayout.EAST);
 
-        // Bagian Bawah: Daftar Penugasan & Tugas Supir + Tombol Konfirmasi / Batal / Laporan
-        modelRiwayatJadwal = buatModelTabelTidakBisaDiedit(new String[]{
+        // Bagian Bawah: Daftar Penugasan & Tugas Supir + Tombol Konfirmasi / Batal /
+        // Laporan
+        modelRiwayatJadwal = buatModelTabelTidakBisaDiedit(new String[] {
                 "ID Jadwal", "Tanggal", "TPS Tujuan", "Armada (No Plat)", "Supir", "Volume (kg)", "Status Jadwal"
         });
         tabelRiwayatJadwal = new JTable(modelRiwayatJadwal);
@@ -529,8 +524,7 @@ public class MainFrame extends JFrame {
         JPanel panelBawah = new JPanel(new BorderLayout(4, 4));
         panelBawah.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "Tugas Supir & Riwayat Pengangkutan (UC6, UC7 & FR-08)",
-                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)
-        ));
+                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)));
         panelBawah.add(scrollRiwayat, BorderLayout.CENTER);
         panelBawah.add(panelAksiJadwal, BorderLayout.SOUTH);
 
@@ -545,8 +539,7 @@ public class MainFrame extends JFrame {
         panel.setPreferredSize(new Dimension(410, 240));
         panel.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "Buat Jadwal Penugasan (FR-07 / UC5)",
-                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)
-        ));
+                TitledBorder.LEFT, TitledBorder.TOP, new Font("SansSerif", Font.BOLD, 12)));
 
         cmbTpsJadwal = new JComboBox<>();
         cmbTpsJadwal.setPrototypeDisplayValue("TPS-01 | TPS Pasar Cikurubuk (0.0 kg)");
@@ -974,7 +967,7 @@ public class MainFrame extends JFrame {
     private void muatTabelTPS() {
         modelTabelTPS.setRowCount(0);
         for (TempatPenampungan tps : manager.getDaftarTPS()) {
-            modelTabelTPS.addRow(new Object[]{
+            modelTabelTPS.addRow(new Object[] {
                     tps.getIdTPS(),
                     tps.getNamaLokasi(),
                     String.format("%.1f", tps.getKapasitasMaksKg()),
@@ -1009,7 +1002,7 @@ public class MainFrame extends JFrame {
             if (s instanceof SampahOrganik) {
                 kategoriDanDetail += " (" + ((SampahOrganik) s).getHariPenumpukan() + " hari)";
             }
-            modelDetailSampah.addRow(new Object[]{
+            modelDetailSampah.addRow(new Object[] {
                     s.getIdSampah(),
                     kategoriDanDetail,
                     String.format("%.1f", s.getBeratKg()),
@@ -1022,7 +1015,7 @@ public class MainFrame extends JFrame {
     private void muatTabelArmada() {
         modelTabelArmada.setRowCount(0);
         for (KendaraanPengangkut k : manager.getDaftarArmada()) {
-            modelTabelArmada.addRow(new Object[]{
+            modelTabelArmada.addRow(new Object[] {
                     k.getIdKendaraan(),
                     k.getNoPlat(),
                     k.getJenisKendaraan(),
@@ -1038,7 +1031,7 @@ public class MainFrame extends JFrame {
         int urutan = 1;
         while (!pq.isEmpty()) {
             TempatPenampungan tps = pq.poll();
-            modelAntreanPrioritas.addRow(new Object[]{
+            modelAntreanPrioritas.addRow(new Object[] {
                     "#" + urutan++,
                     tps.getIdTPS(),
                     tps.getNamaLokasi(),
@@ -1053,7 +1046,7 @@ public class MainFrame extends JFrame {
     private void muatTabelJadwal() {
         modelRiwayatJadwal.setRowCount(0);
         for (JadwalPengangkutan j : manager.getRiwayatJadwal()) {
-            modelRiwayatJadwal.addRow(new Object[]{
+            modelRiwayatJadwal.addRow(new Object[] {
                     j.getIdJadwal(),
                     formatTanggal.format(j.getTanggalTugas()),
                     j.getTpsTujuan().getIdTPS() + " - " + j.getTpsTujuan().getNamaLokasi(),
@@ -1077,7 +1070,8 @@ public class MainFrame extends JFrame {
 
         Object tpsJadwalSebelumnya = cmbTpsJadwal.getSelectedItem();
         cmbTpsJadwal.removeAllItems();
-        // Tampilkan TPS berisi sampah terurut dari PriorityQueue lebih dulu, lalu TPS kosong
+        // Tampilkan TPS berisi sampah terurut dari PriorityQueue lebih dulu, lalu TPS
+        // kosong
         PriorityQueue<TempatPenampungan> pq = manager.getAntreanPrioritas();
         while (!pq.isEmpty()) {
             TempatPenampungan tps = pq.poll();
@@ -1124,8 +1118,7 @@ public class MainFrame extends JFrame {
                 armadaTersedia,
                 manager.getDaftarArmada().size(),
                 manager.hitungJumlahPengangkutanSelesai(),
-                manager.hitungTotalVolumeTerangkut()
-        ));
+                manager.hitungTotalVolumeTerangkut()));
     }
 
     // =========================================================================
@@ -1217,7 +1210,7 @@ public class MainFrame extends JFrame {
     private static class StatusTpsCellRenderer extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
-                                                       boolean hasFocus, int row, int column) {
+                boolean hasFocus, int row, int column) {
             Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
             setHorizontalAlignment(SwingConstants.CENTER);
             setFont(getFont().deriveFont(Font.BOLD));
@@ -1242,7 +1235,7 @@ public class MainFrame extends JFrame {
     private static class StatusArmadaCellRenderer extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
-                                                       boolean hasFocus, int row, int column) {
+                boolean hasFocus, int row, int column) {
             Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
             setHorizontalAlignment(SwingConstants.CENTER);
             setFont(getFont().deriveFont(Font.BOLD));
@@ -1267,7 +1260,7 @@ public class MainFrame extends JFrame {
     private static class StatusJadwalCellRenderer extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
-                                                       boolean hasFocus, int row, int column) {
+                boolean hasFocus, int row, int column) {
             Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
             setHorizontalAlignment(SwingConstants.CENTER);
             setFont(getFont().deriveFont(Font.BOLD));
